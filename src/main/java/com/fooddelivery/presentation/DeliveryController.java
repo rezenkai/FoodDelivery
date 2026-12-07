@@ -85,7 +85,8 @@ public class DeliveryController {
                     );
 
                     statusLabel.setText(
-                            "Записей по статусам: " + summary.byStatus()
+                            "Всего блюд: " + deliveries.stream().mapToInt(Delivery::quantity).sum()
+                                    + " | Записей по статусам: " + summary.byStatus()
                     );
                 });
 
