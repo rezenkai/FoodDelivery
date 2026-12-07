@@ -66,6 +66,7 @@ public class Dashboard extends JFrame {
         });
         AppStyle.styleCombo(sort);
         filters.add(new JLabel("Поиск:")); filters.add(search);
+        JButton resetSearch = actionButton("Сбросить поиск", filters);
         filters.add(new JLabel("Сортировка:")); filters.add(sort);
         JPanel top = new JPanel(new BorderLayout(0, 14));
         top.setOpaque(false);
@@ -109,6 +110,10 @@ public class Dashboard extends JFrame {
         bottom.add(actions, BorderLayout.SOUTH);
         dashboard.add(bottom, BorderLayout.SOUTH);
         search.addActionListener(e -> controller.load());
+        resetSearch.addActionListener(e -> {
+            search.setText("");
+            controller.load();
+        });
         sort.addActionListener(e -> controller.load());
 
         pages.add(dashboard, "dashboard");
